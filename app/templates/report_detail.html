@@ -1,0 +1,184 @@
+
+{% extends "base.html" %}
+
+{% block title %}Screening Report | TalentIQ{% endblock %}
+
+{% block content %}
+
+<section class="reports-page">
+
+    <div class="page-heading">
+        <h1>Candidate Screening Report</h1>
+        <p>Complete resume analysis and job description comparison.</p>
+    </div>
+
+    <!-- CANDIDATE INFORMATION -->
+
+    <div class="result-card report-section">
+
+        <h2>Candidate Information</h2>
+
+        <div class="report-info">
+            <p><strong>Resume:</strong> {{ screening.resume_filename }}</p>
+            <p><strong>Screening ID:</strong> #{{ screening.id }}</p>
+            <p><strong>Date:</strong> {{ screening.created_at }}</p>
+        </div>
+
+        <a
+            href="{{ url_for('main.view_resume', screening_id=screening.id) }}"
+            target="_blank"
+            class="resume-link"
+        >
+            Open Original Resume ↗
+        </a>
+
+    </div>
+
+
+    <!-- MATCH SCORE -->
+
+    <div class="result-card report-section">
+
+        <h2>Overall Match Score</h2>
+
+        <div class="report-score">
+            {{ screening.match_score }}%
+        </div>
+
+        <div class="score-track">
+            <div
+                class="score-fill"
+                style="width: {{ screening.match_score }}%;"
+            ></div>
+        </div>
+
+    </div>
+
+
+    <!-- SKILL ANALYSIS -->
+
+    <div class="report-grid">
+
+        <div class="result-card report-section">
+
+            <h2>Matching Skills</h2>
+
+            <div class="skill-list">
+
+                {% for skill in (screening.matching_skills or '').split(',') %}
+
+                    {% if skill.strip() %}
+                        <span class="skill-tag matching">
+                            {{ skill.strip() }}
+                        </span>
+                    {% endif %}
+
+                {% else %}
+
+                    <p>No matching skills found.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-card report-section">
+
+            <h2>Missing Skills</h2>
+
+            <div class="skill-list">
+
+                {% for skill in (screening.missing_skills or '').split(',') %}
+
+                    {% if skill.strip() %}
+                        <span class="skill-tag missing">
+                            {{ skill.strip() }}
+                        </span>
+                    {% endif %}
+
+                {% else %}
+
+                    <p>No missing skills found.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-card report-section">
+
+            <h2>Resume Skills</h2>
+
+            <div class="skill-list">
+
+                {% for skill in (screening.resume_skills or '').split(',') %}
+
+                    {% if skill.strip() %}
+                        <span class="skill-tag">
+                            {{ skill.strip() }}
+                        </span>
+                    {% endif %}
+
+                {% else %}
+
+                    <p>No resume skills detected.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <div class="result-card report-section">
+
+            <h2>Required Job Skills</h2>
+
+            <div class="skill-list">
+
+                {% for skill in (screening.required_skills or '').split(',') %}
+
+                    {% if skill.strip() %}
+                        <span class="skill-tag">
+                            {{ skill.strip() }}
+                        </span>
+                    {% endif %}
+
+                {% else %}
+
+                    <p>No required skills detected.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOB DESCRIPTION -->
+
+    <div class="result-card report-section">
+
+        <h2>Full Job Description</h2>
+
+        <div class="report-text">
+            {{ screening.job_description or 'No job description available.' }}
+        </div>
+
+    </div>
+
+
+
+    <a href="{{ url_for('main.reports') }}" class="resume-link">
+        ← Back to Reports
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,25 @@
+
+{
+    "id": "/",
+    "name": "TalentIQ - Resume Intelligence",
+    "short_name": "TalentIQ",
+    "description": "AI-powered resume screening and candidate matching.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#F8F5FF",
+    "theme_color": "#8066CF",
+    "icons": [
+        {
+            "src": "/static/images/talentiq-icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/images/talentiq-icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

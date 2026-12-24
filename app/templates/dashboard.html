@@ -1,0 +1,202 @@
+
+{% extends "base.html" %}
+
+{% block title %}Resume Screening - TalentIQ{% endblock %}
+
+{% block content %}
+
+<section class="screening-page">
+
+    <!-- Page Header -->
+    <div class="screening-header">
+        <div>
+            <span class="screening-eyebrow">AI-POWERED RECRUITMENT</span>
+            <h1>Resume Screening</h1>
+            <p>Find the right candidate by comparing resumes with job requirements.</p>
+        </div>
+
+        <div class="screening-status">
+            <span class="status-dot"></span>
+            Ready to analyse
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="screening-intro">
+        <div class="intro-icon">✦</div>
+        <div>
+            <h2>Start a new screening</h2>
+            <p>Upload a resume and provide the job description. TalentIQ will identify matching skills and missing requirements.</p>
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="screening-alerts">
+                {% for message in messages %}
+                    <div class="alert-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Screening Form -->
+    <form
+        id="screeningForm"
+        method="POST"
+        action="{{ url_for('main.dashboard') }}"
+        enctype="multipart/form-data"
+    >
+
+        <div class="screening-layout">
+
+            <!-- Resume Upload -->
+            <div class="screening-panel upload-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">STEP 01</span>
+                        <h3>Upload Resume</h3>
+                        <p>Select the candidate's resume.</p>
+                    </div>
+                    <span class="panel-number">01</span>
+                </div>
+
+                <label for="resume" class="resume-dropzone">
+
+                    <div class="upload-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 16V4"/>
+                            <path d="m7 9 5-5 5 5"/>
+                            <path d="M20 16.5v3A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-3"/>
+                        </svg>
+                    </div>
+
+                    <h4>Drop your resume here</h4>
+                    <p>or <span>browse files</span> from your device</p>
+
+                    <div class="supported-formats">
+    <span>PDF</span>
+    <span>DOCX</span>
+    <span>JPG</span>
+    <span>JPEG</span>
+    <span>PNG</span>
+    <span>Maximum 500 KB</span>
+</div>
+
+
+                    <input
+                        type="file"
+                        id="resume"
+                        name="resume"
+                        accept=".pdf,.docx"
+                        required
+                    >
+
+                </label>
+
+                <div id="filePreview" class="file-preview">
+                    <span class="file-preview-icon">📄</span>
+                    <div class="file-preview-details">
+                        <strong id="fileName">No file selected</strong>
+                        <small id="fileSize">Choose a resume to continue</small>
+                    </div>
+                    <span class="file-check">✓</span>
+                </div>
+
+                <div class="upload-note">
+                    <span>ⓘ</span>
+                    Your resume is processed temporarily and is not permanently stored.
+                </div>
+
+            </div>
+
+            <!-- Job Description -->
+            <div class="screening-panel description-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <span class="step-label">STEP 02</span>
+                        <h3>Job Description</h3>
+                        <p>Enter the requirements for this position.</p>
+                    </div>
+                    <span class="panel-number">02</span>
+                </div>
+
+                <div class="description-editor">
+
+                    <div class="editor-top">
+                        <span>JOB REQUIREMENTS</span>
+                        <span class="editor-indicator">● Required</span>
+                    </div>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        rows="12"
+                        placeholder="Paste the complete job description here...
+
+Example:
+
+Job Title: Python Developer
+
+Required Skills:
+• Python
+• SQL
+• HTML and CSS
+• Problem Solving
+
+Responsibilities:
+• Develop software applications.
+• Maintain existing applications.
+• Work with the development team.
+
+Qualifications:
+• Bachelor's degree in Computer Applications or related field."
+                        required
+                    ></textarea>
+
+                    <div class="editor-bottom">
+                        <span>Include skills, qualifications and responsibilities.</span>
+                        <span id="characterCount">0 characters</span>
+                    </div>
+
+                </div>
+
+                <div class="description-tip">
+                    <span>✦</span>
+                    <p><strong>Tip:</strong> A detailed job description helps produce a more useful comparison.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Action Area -->
+        <div class="screening-action">
+
+            <div class="action-info">
+                <span class="action-shield">✓</span>
+                <div>
+                    <strong>Ready to find the right match?</strong>
+                    <p>Review your information before starting the analysis.</p>
+                </div>
+            </div>
+
+            <button type="submit" class="screening-submit">
+                <span>Analyse Resume</span>
+                <span class="submit-arrow">→</span>
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

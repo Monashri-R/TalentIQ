@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+
+{% block title %}Candidates | TalentIQ{% endblock %}
+
+{% block content %}
+
+<section class="candidates-page">
+
+    <div class="page-heading">
+        <h1>Candidate Management</h1>
+        <p>View and manage all screened candidate resumes.</p>
+    </div>
+
+    <div class="summary-card">
+        <div>
+            <p>Total Candidates Screened</p>
+            <h2>{{ screenings|length }}</h2>
+        </div>
+    </div>
+
+    <div class="result-card">
+
+        <div class="table-heading">
+            <h2>Candidate Records</h2>
+            <span>{{ screenings|length }} Records</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="candidate-table">
+
+                <thead>
+                    <tr>
+                        <th>Candidate Name</th>
+                        <th>Matching Score</th>
+                        <th>Resume</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for candidate in screenings %}
+
+                    <tr>
+
+                        <td>
+                            <div class="candidate-name">
+                                <div class="candidate-avatar">
+                                    {{ candidate.resume_filename[0]|upper }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ candidate.resume_filename }}</strong>
+                                    <small>Screening #{{ candidate.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="match-score">
+                                {{ candidate.match_score }}%
+                            </span>
+                        </td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('main.view_resume', screening_id=candidate.id) }}"
+                                target="_blank"
+                                class="resume-link"
+                            >
+                                View Resume ↗
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="3" class="empty-table">
+                            No candidate records available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

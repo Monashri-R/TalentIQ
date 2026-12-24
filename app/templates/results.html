@@ -1,0 +1,272 @@
+
+{% extends "base.html" %}
+
+{% block title %}Screening Results | TalentIQ{% endblock %}
+
+{% block content %}
+
+<section class="results-page">
+
+    <div class="results-header">
+        <div>
+            <span class="results-eyebrow">TALENTIQ ANALYTICS</span>
+            <h1>Screening Results</h1>
+            <p>Your candidate compatibility report and skill analysis.</p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}" class="secondary-button">
+            + New Screening
+        </a>
+    </div>
+
+    {% if result %}
+
+    <!-- SCORE SECTION -->
+
+    <div class="results-top-grid">
+
+        <div class="analytics-card main-score-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="card-label">COMPATIBILITY</span>
+                    <h2>Overall Match Score</h2>
+                </div>
+                <span class="card-icon">✦</span>
+            </div>
+
+            <div class="score-visual">
+
+                <div class="score-chart"
+                     style="--score: {{ result.score }}%;">
+                    <div class="score-chart-inner">
+                        <strong>{{ result.score }}%</strong>
+                        <span>Match Score</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="score-description">
+                <span class="score-indicator"></span>
+                Resume and job description compatibility
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="analytics-card overview-card">
+
+            <div class="card-heading">
+                <div>
+                    <span class="card-label">ANALYSIS SUMMARY</span>
+                    <h2>Skills Overview</h2>
+                </div>
+                <span class="card-icon">▦</span>
+            </div>
+
+            <div class="overview-grid">
+
+                <div class="overview-item matching-stat">
+                    <span class="overview-icon">✓</span>
+                    <div>
+                        <strong>{{ result.matching_skills|length }}</strong>
+                        <span>Matching Skills</span>
+                    </div>
+                </div>
+
+                <div class="overview-item missing-stat">
+                    <span class="overview-icon">!</span>
+                    <div>
+                        <strong>{{ result.missing_skills|length }}</strong>
+                        <span>Missing Skills</span>
+                    </div>
+                </div>
+
+                <div class="overview-item resume-stat">
+                    <span class="overview-icon">▤</span>
+                    <div>
+                        <strong>{{ result.resume_skills|length }}</strong>
+                        <span>Resume Skills</span>
+                    </div>
+                </div>
+
+                <div class="overview-item required-stat">
+                    <span class="overview-icon">◎</span>
+                    <div>
+                        <strong>{{ result.required_skills|length }}</strong>
+                        <span>Required Skills</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SKILL COMPARISON -->
+
+    <div class="analytics-card comparison-card">
+
+        <div class="section-heading">
+            <div>
+                <span class="card-label">DETAILED BREAKDOWN</span>
+                <h2>Skills Comparison</h2>
+                <p>How the detected resume skills compare with job requirements.</p>
+            </div>
+        </div>
+
+        {% set total = result.required_skills|length %}
+
+        {% if total > 0 %}
+
+        <div class="comparison-content">
+
+            <div class="comparison-row">
+                <div class="comparison-label">
+                    <span class="comparison-dot match-dot"></span>
+                    <strong>Matching Skills</strong>
+                    <span>{{ result.matching_skills|length }} of {{ total }}</span>
+                </div>
+
+                <div class="comparison-track">
+                    <div class="comparison-fill match-fill"
+                         style="width: {{ result.matching_skills|length / total * 100 }}%;">
+                    </div>
+                </div>
+            </div>
+
+            <div class="comparison-row">
+                <div class="comparison-label">
+                    <span class="comparison-dot missing-dot"></span>
+                    <strong>Missing Skills</strong>
+                    <span>{{ result.missing_skills|length }} of {{ total }}</span>
+                </div>
+
+                <div class="comparison-track">
+                    <div class="comparison-fill missing-fill"
+                         style="width: {{ result.missing_skills|length / total * 100 }}%;">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No recognised job skills were found for comparison.</p>
+
+        {% endif %}
+
+    </div>
+
+    <!-- MATCHING AND MISSING SKILLS -->
+
+    <div class="results-skills-grid">
+
+        <div class="analytics-card skills-detail-card">
+
+            <div class="skill-section-heading">
+                <div class="skill-heading-icon success-icon">✓</div>
+                <div>
+                    <h2>Matching Skills</h2>
+                    <p>Skills detected in both documents.</p>
+                </div>
+                <span class="skill-count">{{ result.matching_skills|length }}</span>
+            </div>
+
+            <div class="modern-skill-tags">
+                {% for skill in result.matching_skills %}
+                    <span class="modern-skill match-skill">
+                        ✓ {{ skill }}
+                    </span>
+                {% else %}
+                    <p>No matching skills identified.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="analytics-card skills-detail-card">
+
+            <div class="skill-section-heading">
+                <div class="skill-heading-icon warning-icon">!</div>
+                <div>
+                    <h2>Missing Skills</h2>
+                    <p>Job requirements not detected in the resume.</p>
+                </div>
+                <span class="skill-count">{{ result.missing_skills|length }}</span>
+            </div>
+
+            <div class="modern-skill-tags">
+                {% for skill in result.missing_skills %}
+                    <span class="modern-skill missing-skill">
+                        + {{ skill }}
+                    </span>
+                {% else %}
+                    <p>No missing skills identified.</p>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- COMPLETE RESUME SKILLS -->
+
+    <div class="analytics-card all-skills-card">
+
+        <div class="section-heading">
+            <div>
+                <span class="card-label">CANDIDATE PROFILE</span>
+                <h2>All Skills Found in Resume</h2>
+                <p>Complete list of recognised skills extracted from the resume.</p>
+            </div>
+
+            <span class="total-skills">
+                {{ result.resume_skills|length }} Skills
+            </span>
+        </div>
+
+        <div class="modern-skill-tags">
+            {% for skill in result.resume_skills %}
+                <span class="modern-skill resume-skill">{{ skill }}</span>
+            {% else %}
+                <p>No recognised skills found.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- ACTION -->
+
+    <div class="results-footer">
+        <div>
+            <strong>Screening completed</strong>
+            <p>Review the analysis before making a candidate decision.</p>
+        </div>
+
+        <a href="{{ url_for('main.dashboard') }}" class="results-primary-button">
+            Screen Another Resume →
+        </a>
+    </div>
+
+    {% else %}
+
+    <div class="analytics-card empty-results">
+        <div class="empty-icon">✦</div>
+        <h2>No Results Available</h2>
+        <p>Start a new screening to view candidate analysis.</p>
+
+        <a href="{{ url_for('main.dashboard') }}" class="results-primary-button">
+            Start Screening →
+        </a>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

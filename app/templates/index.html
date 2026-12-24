@@ -1,0 +1,487 @@
+
+{% extends "base.html" %}
+
+{% block title %}TalentIQ | Intelligent Resume Screening{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ✦ AI-POWERED RECRUITMENT PLATFORM
+        </span>
+
+        <h1>
+            Find the right talent.<br>
+            <span>Smarter and faster.</span>
+        </h1>
+
+        <p>
+            Transform your recruitment process with intelligent
+            resume screening, skill matching and candidate analysis.
+            Discover potential talent with greater clarity.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="primary-btn">
+                Start Screening <span>→</span>
+            </a>
+
+            <a href="#how-it-works"
+   class="secondary-btn">
+    Explore How It Works
+</a>
+            <a href="#professional-resume" class="resume-format-button">
+    📄 Need to build a resume? Click here to view the format
+</a>
+
+        </div>
+
+        <div class="hero-trust">
+            <span>✦</span>
+            Smart Analysis
+            <span>•</span>
+            Easy Screening
+            <span>•</span>
+            Clear Results
+        </div>
+
+    </div>
+
+
+    <!-- HERO VISUAL -->
+    <div class="hero-visual">
+
+        <div class="visual-glow"></div>
+
+        <div class="floating-card card-top">
+            <span class="floating-icon">✦</span>
+            <div>
+                <strong>Smart Analysis</strong>
+                <small>Resume insights</small>
+            </div>
+        </div>
+
+        <div class="resume-illustration">
+
+            <div class="resume-top">
+                <div class="resume-symbol">▤</div>
+                <span>RESUME ANALYSIS</span>
+            </div>
+
+            <div class="resume-line long"></div>
+            <div class="resume-line medium"></div>
+
+            <div class="resume-divider"></div>
+
+            <div class="resume-heading">Skills detected</div>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Communication</span>
+            </div>
+
+            <div class="resume-divider"></div>
+
+            <div class="analysis-status">
+                <div class="status-check">✓</div>
+                <div>
+                    <strong>Analysis ready</strong>
+                    <small>View candidate insights</small>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="floating-card card-bottom">
+            <span class="score-icon">◎</span>
+            <div>
+                <strong>Skill Matching</strong>
+                <small>Intelligent comparison</small>
+            </div>
+        </div>
+
+        <div class="decor-circle circle-one"></div>
+        <div class="decor-circle circle-two"></div>
+
+    </div>
+
+</section>
+
+<!-- TALENTIQ PWA INSTALL CARD -->
+<section class="install-card-section" id="installCard">
+
+    <div class="install-card">
+
+        <div class="install-card-icon">✦</div>
+
+        <div class="install-card-content">
+            <h2>To use without internet, click Install</h2>
+            <p>
+                Install TalentIQ on your device for a convenient
+                app-like experience.
+            </p>
+        </div>
+
+        <button type="button"
+                class="install-talentiq-btn"
+                id="installTalentIQ">
+            Install TalentIQ
+        </button>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- FEATURES SECTION -->
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+
+        <span class="section-tag">WHAT WE OFFER</span>
+
+        <h2>Smarter screening starts here.</h2>
+
+        <p>
+            Everything you need to understand candidate
+            qualifications in one simple platform.
+        </p>
+
+    </div>
+
+
+    <div class="features-grid">
+
+        <article class="feature-card">
+
+            <div class="feature-icon icon-purple">▤</div>
+
+            <h3>Resume Analysis</h3>
+
+            <p>
+                Extract relevant information and identify
+                important skills from uploaded resumes.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon icon-blue">◎</div>
+
+            <h3>Skill Matching</h3>
+
+            <p>
+                Compare candidate skills with the
+                requirements mentioned in a job description.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon icon-pink">◈</div>
+
+            <h3>Match Score</h3>
+
+            <p>
+                Understand the estimated skill match
+                through a simple percentage score.
+            </p>
+
+        </article>
+
+
+        <article class="feature-card">
+
+            <div class="feature-icon icon-yellow">♙</div>
+
+            <h3>Candidate Insights</h3>
+
+            <p>
+                Review matching skills, missing skills
+                and useful improvement suggestions.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+<section class="workflow-section" id="how-it-works">
+
+    <div class="section-heading">
+
+        <span class="section-tag">SIMPLE PROCESS</span>
+
+        <h2>How TalentIQ works.</h2>
+
+        <p>
+            Four simple steps to analyse and understand
+            candidate compatibility.
+        </p>
+
+    </div>
+
+
+    <div class="workflow-grid">
+
+        <div class="workflow-card">
+
+            <div class="step-number">01</div>
+
+            <div class="workflow-icon">📄</div>
+
+            <h3>Upload Resume</h3>
+
+            <p>
+                Upload a candidate resume in PDF
+                or DOCX format.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-card">
+
+            <div class="step-number">02</div>
+
+            <div class="workflow-icon">📝</div>
+
+            <h3>Add Job Description</h3>
+
+            <p>
+                Enter the job description and
+                its required qualifications.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-card">
+
+            <div class="step-number">03</div>
+
+            <div class="workflow-icon">✦</div>
+
+            <h3>Analyse Skills</h3>
+
+            <p>
+                Analyse the resume and compare
+                the identified skills.
+            </p>
+
+        </div>
+
+
+        <div class="workflow-card">
+
+            <div class="step-number">04</div>
+
+            <div class="workflow-icon">📊</div>
+
+            <h3>View Results</h3>
+
+            <p>
+                Review match scores, missing
+                skills and candidate insights.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+ 
+<!-- PROFESSIONAL RESUME FORMAT -->
+<section class="professional-resume-section" id="professional-resume">
+
+    <div class="section-heading">
+        <span class="section-tag">RESUME RESOURCE CENTRE</span>
+
+        <h2>Professional Resume Format</h2>
+
+        <p>
+            Follow these professional resume guidelines to create
+            a clear, organised and effective resume.
+        </p>
+    </div>
+
+
+    <!-- RESUME DO'S AND DON'TS -->
+    <div class="resume-rules-grid">
+
+        <div class="resume-rule-card do-card">
+
+            <h3>✓ Do's</h3>
+
+            <ul>
+                <li>Use clear and professional section headings.</li>
+                <li>Keep your resume neat and well organised.</li>
+                <li>Use readable fonts and consistent formatting.</li>
+                <li>Highlight relevant technical and interpersonal skills.</li>
+                <li>Explain projects with tools and contributions.</li>
+                <li>Include genuine certificates and achievements.</li>
+                <li>Check spelling, grammar and contact details.</li>
+                <li>Use relevant keywords from the job description.</li>
+            </ul>
+
+        </div>
+
+
+        <div class="resume-rule-card dont-card">
+
+            <h3>✕ Don'ts</h3>
+
+            <ul>
+                <li>Don't include false information or experience.</li>
+                <li>Don't use too many colours or decorative graphics.</li>
+                <li>Don't add unnecessary personal information.</li>
+                <li>Don't use complicated layouts that affect readability.</li>
+                <li>Don't repeat the same skills unnecessarily.</li>
+                <li>Don't include irrelevant certificates.</li>
+                <li>Don't leave spelling or formatting mistakes.</li>
+                <li>Don't use unreadable fonts or tiny text.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- MONASHRI RESUME IMAGE -->
+    <div class="resume-example-card">
+
+        <div class="resume-example-heading">
+
+            <span class="section-tag">RESUME EXAMPLE</span>
+
+            <h2>Professional Resume Example</h2>
+
+            <p>
+                Explore this example to understand the recommended
+                resume structure, section order and presentation.
+            </p>
+
+        </div>
+
+
+        <div class="resume-image-container">
+
+            <a
+                href="{{ url_for('static', filename='documents/Monashri_Resume_Example.png') }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+
+                <img
+                    src="{{ url_for('static', filename='documents/Monashri_Resume_Example.png') }}"
+                    alt="Professional resume format example"
+                    class="resume-example-image"
+                >
+
+            </a>
+
+            <p class="resume-image-caption">
+                Click the image to view the full-size resume.
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- FINAL CHECKLIST -->
+    <div class="resume-check-card">
+
+        <h3>✓ Final Check Before Sharing</h3>
+
+        <ul>
+            <li>Name and contact details are correct; links open successfully.</li>
+            <li>Every statement is truthful, current and easy to explain in an interview.</li>
+            <li>The most relevant information appears near the top.</li>
+            <li>The PDF opens correctly on phone and computer; text can be selected and copied.</li>
+            <li>The file name is professional, for example: Firstname_Lastname_Resume.pdf.</li>
+        </ul>
+
+        <p>
+            <strong>Important:</strong> A professional-looking resume is not
+            automatically ATS-friendly. Use clear headings and a simple
+            reading order, and customise the content for each job description.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+
+    <div class="cta-content">
+
+        <span>✦ YOUR SMARTER RECRUITMENT JOURNEY</span>
+
+        <h2>
+            Ready to discover<br>
+            the right talent?
+        </h2>
+
+        <p>
+            Start analysing resumes and explore
+            candidate skill compatibility.
+        </p>
+
+        <a href="{{ url_for('main.dashboard') }}"
+           class="cta-btn">
+            Start Screening Now →
+        </a>
+
+    </div>
+
+    <div class="cta-decoration">✧</div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="home-footer">
+
+    <div class="footer-brand">
+        <span class="footer-logo">✦</span>
+
+        <div>
+            <strong>TalentIQ</strong>
+            <small>Resume Intelligence</small>
+        </div>
+    </div>
+
+    <p>
+        Intelligent recruitment. Clearer decisions.
+    </p>
+
+    <span>
+        © <span id="currentYear">2026</span> TalentIQ.
+        All rights reserved.
+    </span>
+
+</footer>
+
+{% endblock %}

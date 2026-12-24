@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}TalentIQ AI Assistant{% endblock %}
+
+{% block content %}
+
+<div class="ai-chat-page">
+
+    <div class="ai-chat-header">
+        <div class="ai-chat-avatar">🤖</div>
+
+        <div>
+            <h2>TalentIQ AI Assistant</h2>
+            <p>Your intelligent resume and hiring assistant</p>
+        </div>
+
+        <span class="ai-status">Online</span>
+    </div>
+
+    <div class="ai-chat-container">
+        
+        <div class="ai-report-selector">
+
+    <label for="screeningSelect">
+        Select a Candidate Report
+    </label>
+
+    <select id="screeningSelect">
+        <option value="">General Assistant (No report selected)</option>
+
+        {% for screening in screenings %}
+        <option value="{{ screening.id }}">
+            Report #{{ screening.id }} -
+            {{ screening.resume_filename }} -
+            {{ screening.match_score }}%
+        </option>
+        {% endfor %}
+
+    </select>
+
+    <small>
+        Select a report to ask questions about its actual screening results.
+    </small>
+
+</div>
+
+        <div class="ai-welcome" id="aiWelcome">
+
+            <div class="ai-welcome-icon">✦</div>
+
+            <h2>Hello! How can I help you?</h2>
+
+            <p>
+                I'm your TalentIQ assistant. I can help you
+                understand resumes, matching scores and hiring.
+            </p>
+
+        </div>
+
+        <div class="ai-suggestions">
+
+            <button type="button" class="suggestion-btn">
+                Explain my match score
+            </button>
+
+            <button type="button" class="suggestion-btn">
+                How can I improve a resume?
+            </button>
+
+            <button type="button" class="suggestion-btn">
+                Explain missing skills
+            </button>
+
+            <button type="button" class="suggestion-btn">
+                Help me use TalentIQ
+            </button>
+
+        </div>
+
+        <div class="ai-chat-messages" id="chatMessages"></div>
+
+        <form class="ai-chat-input" id="aiChatForm">
+
+            <input
+                type="text"
+                id="aiMessage"
+                placeholder="Ask TalentIQ anything..."
+                autocomplete="off"
+                maxlength="2000"
+                required
+            >
+
+            <button type="submit" id="sendButton">
+                ➤
+            </button>
+
+        </form>
+
+        <p class="ai-chat-note" id="chatNote">
+            Powered by Gemini AI
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chatForm = document.getElementById("aiChatForm");
+    const messageInput = document.getElementById("aiMessage");
+    const chatMessages = document.getElementById("chatMessages");
+    const sendButton = document.getElementById("sendButton");
+    const welcome = document.getElementById("aiWelcome");
+    const suggestions = document.querySelector(".ai-suggestions");
+    const chatNote = document.getElementById("chatNote");
+    const screeningSelect = document.getElementById("screeningSelect");
+
+    function addMessage(text, sender) {
+
+        const message = document.createElement("div");
+
+        message.className = "chat-message " + sender;
+        message.textContent = text;
+
+        chatMessages.appendChild(message);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    async function sendMessage(text) {
+
+        if (!text.trim()) return;
+
+        welcome.style.display = "none";
+
+        addMessage(text, "user");
+
+        messageInput.value = "";
+        messageInput.disabled = true;
+        sendButton.disabled = true;
+
+        chatNote.textContent = "TalentIQ is thinking...";
+
+        try {
+
+            const response = await fetch("/api/chat", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                  message: text,
+                  screening_id: screeningSelect.value || null
+                })
+
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || "Something went wrong.");
+            }
+
+            addMessage(data.reply, "assistant");
+
+            chatNote.textContent = "Powered by Gemini AI";
+
+        } catch (error) {
+
+            addMessage(
+                error.message || "Unable to connect. Please try again.",
+                "assistant"
+            );
+
+            chatNote.textContent = "Please try again.";
+
+        } finally {
+
+            messageInput.disabled = false;
+            sendButton.disabled = false;
+            messageInput.focus();
+
+        }
+    }
+
+    chatForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const text = messageInput.value.trim();
+
+        sendMessage(text);
+
+    });
+
+    document.querySelectorAll(".suggestion-btn").forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            sendMessage(this.textContent.trim());
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

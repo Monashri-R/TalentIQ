@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | TalentIQ{% endblock %}
+
+{% block content %}
+
+<section class="reports-page">
+
+    <div class="page-heading">
+        <h1>Screening Reports</h1>
+        <p>Review and access your candidate screening history.</p>
+    </div>
+
+    <div class="summary-card">
+        <div>
+            <p>Total Screening Reports</p>
+            <h2>{{ screenings|length }}</h2>
+        </div>
+    </div>
+
+    <div class="result-card">
+
+        <div class="table-heading">
+            <h2>Recent Screening Reports</h2>
+            <span>{{ screenings|length }} Reports</span>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="candidate-table">
+
+                <thead>
+                    <tr>
+                        <th>Candidate Resume</th>
+                        <th>Match Score</th>
+                        <th>Screening ID</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for report in screenings %}
+
+                    <tr>
+
+                        <td>
+                            <div class="candidate-name">
+
+                                <div class="candidate-avatar">
+                                    {{ report.resume_filename[0]|upper }}
+                                </div>
+
+                                <div>
+                                    <strong>{{ report.resume_filename }}</strong>
+                                    <small>Candidate screening</small>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="match-score">
+                                {{ report.match_score }}%
+                            </span>
+                        </td>
+
+                        <td>
+                            #{{ report.id }}
+                        </td>
+
+                        <td>
+                            <a
+                                href="{{ url_for('main.screening_report', screening_id=report.id) }}"
+                                class="resume-link"
+                            >
+                                View Report →
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4" class="empty-table">
+                            No screening reports available yet.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

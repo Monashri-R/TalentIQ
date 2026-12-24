@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}TalentIQ - Resume Intelligence{% endblock %}</title>
+
+    <!-- PWA CONFIGURATION -->
+<link rel="manifest"
+      href="{{ url_for('static', filename='manifest.json') }}">
+
+<meta name="theme-color" content="#8066CF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TalentIQ">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>Talent<span>IQ</span></h2>
+                <small>Resume Intelligence</small>
+            </div>
+        </div>
+
+        <nav class="navigation">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="{{ url_for('main.home') }}"
+               class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('main.dashboard') }}"
+               class="nav-link {% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+                <span>◫</span> Resume Screening
+            </a>
+
+            <a href="{{ url_for('main.candidates') }}"
+               class="nav-link {% if request.endpoint == 'main.candidates' %}active{% endif %}">
+                <span>◎</span> Candidates
+            </a>
+
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a href="{{ url_for('main.reports') }}"
+               class="nav-link {% if request.endpoint == 'main.reports' %}active{% endif %}">
+                <span>▤</span> Reports
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('main.ai_assistant') }}"
+               class="help-card">
+
+                <div class="help-icon">🤖</div>
+
+                <strong>Hey! Need any help?</strong>
+
+                <p>
+                    Your TalentIQ AI assistant is here to help
+                    with resumes and match scores.
+                </p>
+
+                <span class="ai-coming-soon">
+                    Chat with AI →
+                </span>
+
+            </a>
+
+            <p class="sidebar-footer">© 2026 TalentIQ</p>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-area">
+
+        <header class="topbar">
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
+
+            <div class="topbar-title">
+                <span>Workspace</span>
+                <strong>Resume Intelligence</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-indicator"></div>
+                <span>System Online</span>
+            </div>
+
+        </header>
+
+        <section class="page-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- FLOATING AI ASSISTANT -->
+<a href="{{ url_for('main.ai_assistant') }}"
+   class="floating-ai"
+   aria-label="Open TalentIQ AI Assistant"
+   title="Chat with TalentIQ AI">
+
+    <span>🤖</span>
+
+</a>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/service-worker.js")
+            .then(function (registration) {
+                console.log("TalentIQ PWA registered:", registration.scope);
+            })
+            .catch(function (error) {
+                console.error("PWA registration failed:", error);
+            });
+    });
+}
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+Flask==3.1.3
+PyMuPDF
+python-docx
+pytest
+Pillow
+pytesseract
+gunicorn
+google-genai
+python-dotenv
