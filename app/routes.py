@@ -1,3 +1,4 @@
+
 from flask import (
     Blueprint,
     render_template,
@@ -10,6 +11,7 @@ from flask import (
     abort,
     jsonify
 )
+
 from app.ai_service import generate_reply
 
 from app.database import (
@@ -25,8 +27,14 @@ from werkzeug.utils import secure_filename
 import os
 import uuid
 import re
+
+
 main = Blueprint("main", __name__)
 
+
+# ==========================================
+# HELPER FUNCTIONS
+# ==========================================
 
 def allowed_file(filename):
     return (
@@ -81,34 +89,64 @@ def dashboard():
     if request.method == "POST":
 
         resume = request.files.get("resume")
+
         job_description = request.form.get(
             "job_description", ""
         ).strip()
 
+        # Check uploaded resume
         if not resume or resume.filename == "":
             flash("Please upload a resume.")
             return redirect(url_for("main.dashboard"))
 
+        # Check file format
         if not allowed_file(resume.filename):
-            flash("Supported formats: PDF, DOCX, JPG, JPEG and PNG.")
+            flash(
+                "Supported formats: PDF, DOCX, JPG, JPEG and PNG."
+            )
             return redirect(url_for("main.dashboard"))
 
+        # Check job description
         if not job_description:
             flash("Please enter a job description.")
             return redirect(url_for("main.dashboard"))
 
-        # Check file size: 500 KB for every format
+        # ==========================================
+        # FILE SIZE VALIDATION
+        # ==========================================
+
         file_size = get_file_size(resume)
 
-        max_size = 500 * 1024
-        size_message = "All resume files must be 500 KB or smaller."
+        extension = resume.filename.rsplit(
+            ".", 1
+        )[1].lower()
+
+        if extension in {"pdf", "docx"}:
+            max_size = current_app.config["MAX_DOCUMENT_SIZE"]
+            size_message = (
+                "PDF and DOCX files must be 5 MB or smaller."
+            )
+        else:
+            max_size = current_app.config["MAX_IMAGE_SIZE"]
+            size_message = (
+                "Image resumes must be 500 KB or smaller."
+            )
 
         if file_size > max_size:
             flash(size_message)
             return redirect(url_for("main.dashboard"))
 
-        original_filename = secure_filename(resume.filename)
-        filename = f"{uuid.uuid4().hex}_{original_filename}"
+        # ==========================================
+        # SAVE RESUME
+        # ==========================================
+
+        original_filename = secure_filename(
+            resume.filename
+        )
+
+        filename = (
+            f"{uuid.uuid4().hex}_{original_filename}"
+        )
 
         upload_path = os.path.join(
             current_app.config["STORED_RESUME_FOLDER"],
@@ -116,19 +154,30 @@ def dashboard():
         )
 
         try:
+
             resume.save(upload_path)
 
-            resume_text = extract_resume_text(upload_path)
+            # Extract resume text
+            resume_text = extract_resume_text(
+                upload_path
+            )
 
             if not resume_text:
-                flash("No readable text was found in this resume.")
-                return redirect(url_for("main.dashboard"))
+                flash(
+                    "No readable text was found in this resume."
+                )
 
+                return redirect(
+                    url_for("main.dashboard")
+                )
+
+            # Calculate matching score
             result = calculate_match(
                 resume_text,
                 job_description
             )
 
+            # Save screening in database
             save_screening(
                 resume_filename=original_filename,
                 resume_path=upload_path,
@@ -137,21 +186,48 @@ def dashboard():
                 result=result
             )
 
-            print("\n========== TALENTIQ ANALYSIS ==========")
-            print("RESUME TEXT:", resume_text[:1000])
-            print("JOB DESCRIPTION:", job_description[:500])
-            print("MATCH RESULT:", result)
-            print("=======================================\n")
+            # Debug information
+            print(
+                "\n========== TALENTIQ ANALYSIS =========="
+            )
+
+            print(
+                "RESUME TEXT:",
+                resume_text[:1000]
+            )
+
+            print(
+                "JOB DESCRIPTION:",
+                job_description[:500]
+            )
+
+            print(
+                "MATCH RESULT:",
+                result
+            )
+
+            print(
+                "=======================================\n"
+            )
 
             return render_template(
                 "results.html",
                 result=result
             )
 
-        except Exception as error:
-            print("ANALYSIS ERROR:", error)
-            flash("Unable to process this resume. Please try another file.")
-            return redirect(url_for("main.dashboard"))
+        except Exception:
+
+            current_app.logger.exception(
+                "TALENTIQ RESUME ANALYSIS FAILED"
+            )
+
+            flash(
+                "Unable to process this resume. Please try another file."
+            )
+
+            return redirect(
+                url_for("main.dashboard")
+            )
 
     return render_template("dashboard.html")
 
@@ -162,7 +238,10 @@ def dashboard():
 
 @main.route("/results")
 def results():
-    return render_template("results.html", result=None)
+    return render_template(
+        "results.html",
+        result=None
+    )
 
 
 # ==========================================
@@ -219,7 +298,9 @@ def view_resume(screening_id):
     if screening is None:
         abort(404)
 
-    resume_path = os.path.abspath(screening["resume_path"])
+    resume_path = os.path.abspath(
+        screening["resume_path"]
+    )
 
     storage_folder = os.path.abspath(
         current_app.config["STORED_RESUME_FOLDER"]
@@ -253,6 +334,7 @@ def ai_assistant():
         screenings=screenings
     )
 
+
 @main.route("/api/chat", methods=["POST"])
 def chat_api():
 
@@ -273,11 +355,11 @@ def chat_api():
 
     screening_context = None
 
-    # Load a specific saved report when selected
     if screening_id not in (None, ""):
 
         try:
             screening_id = int(screening_id)
+
         except (ValueError, TypeError):
             return jsonify({
                 "error": "Invalid screening report ID."
@@ -311,14 +393,18 @@ def chat_api():
         })
 
     except Exception:
-        current_app.logger.exception("TalentIQ Gemini error")
+        current_app.logger.exception(
+            "TalentIQ Gemini error"
+        )
 
         return jsonify({
-            "error": "Sorry, the AI assistant is temporarily unavailable. Please try again."
+            "error": (
+                "Sorry, the AI assistant is temporarily unavailable. "
+                "Please try again."
+            )
         }), 500
 
-    
-      
+
 # ==========================================
 # SETTINGS
 # ==========================================
