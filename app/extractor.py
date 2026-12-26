@@ -1,4 +1,6 @@
 
+import os
+import shutil
 import pymupdf
 import pytesseract
 
@@ -7,10 +9,19 @@ from pathlib import Path
 from PIL import Image
 
 
-# Tesseract executable location
-pytesseract.pytesseract.tesseract_cmd = (
-    r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-)
+# ==========================================
+# TESSERACT CONFIGURATION
+# ==========================================
+
+tesseract_path = shutil.which("tesseract")
+
+if tesseract_path:
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path
+elif os.name == "nt":
+    windows_path = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+
+    if os.path.exists(windows_path):
+        pytesseract.pytesseract.tesseract_cmd = windows_path
 
 
 # ==========================================
@@ -22,10 +33,8 @@ def extract_pdf_text(file_path):
 
     with pymupdf.open(file_path) as pdf:
         for page in pdf:
-
             page_text = page.get_text().strip()
 
-            # Use OCR if the PDF page has no readable text
             if not page_text:
                 pix = page.get_pixmap(dpi=200)
 
@@ -51,7 +60,6 @@ def extract_pdf_text(file_path):
 
 def extract_docx_text(file_path):
     document = Document(file_path)
-
     text = []
 
     for paragraph in document.paragraphs:
@@ -72,15 +80,12 @@ def extract_docx_text(file_path):
 # ==========================================
 
 def extract_image_text(file_path):
-
     image = Image.open(file_path)
 
-    text = pytesseract.image_to_string(
+    return pytesseract.image_to_string(
         image,
         lang="eng"
-    )
-
-    return text.strip()
+    ).strip()
 
 
 # ==========================================
@@ -88,7 +93,6 @@ def extract_image_text(file_path):
 # ==========================================
 
 def extract_resume_text(file_path):
-
     file_path = Path(file_path)
     extension = file_path.suffix.lower()
 
